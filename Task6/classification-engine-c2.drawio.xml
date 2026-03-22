@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Claude Code" version="25.0.3">
+  <diagram name="Classification Engine C2" id="classification-engine-c2">
+    <mxGraphModel dx="2800" dy="2200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="2800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============================================ -->
+        <!-- TITLE -->
+        <!-- ============================================ -->
+        <mxCell id="title" value="&lt;font style=&quot;font-size: 24px&quot;&gt;&lt;b&gt;Движок классификации данных — МЕДИКАМЕНТЕ&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 14px&quot;&gt;[C2 Container Diagram]&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;" parent="1" vertex="1">
+          <mxGeometry x="700" y="20" width="600" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================ -->
+        <!-- EXTERNAL DATA SOURCES (Gray) -->
+        <!-- ============================================ -->
+        <object placeholders="1" c4Name="Источники данных" c4Type="External Systems" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Источники данных&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[External Systems]&lt;/div&gt;" id="boundary-sources">
+          <mxCell style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=10;fillColor=none;strokeColor=#8C8496;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;" parent="1" vertex="1">
+            <mxGeometry x="60" y="100" width="560" height="520" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="Excel Exports" c4Type="External System" c4Description="Журналы записей, списки пациентов, отчёты в формате Excel" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="src-excel">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#6C6477;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="100" y="150" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="1С Бухгалтерия" c4Type="External System" c4Description="Финансовые данные, данные контрагентов. Экспорт XML/CSV" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="src-1c">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#6C6477;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="360" y="150" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="API Data" c4Type="External System" c4Description="Данные из ККМ, внешних сервисов через REST API" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="src-api">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#6C6477;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="100" y="310" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <object placeholders="1" c4Name="File Server" c4Type="External System" c4Description="Файлы пациентов: сканы, PDF, изображения" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="src-files">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#6C6477;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="360" y="310" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- ============================================ -->
+        <!-- CLASSIFICATION ENGINE (Main System Boundary) -->
+        <!-- ============================================ -->
+        <object placeholders="1" c4Name="Classification Engine" c4Type="System Boundary" label="&lt;font style=&quot;font-size: 18px&quot;&gt;&lt;b&gt;Classification Engine&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Движок классификации данных]&lt;/div&gt;" id="boundary-engine">
+          <mxCell style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=10;fillColor=none;strokeColor=#1061B0;fontColor=#1061B0;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;strokeWidth=2;" parent="1" vertex="1">
+            <mxGeometry x="700" y="100" width="760" height="1060" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Kafka Message Broker -->
+        <object placeholders="1" c4Name="Apache Kafka" c4Type="Message Broker" c4Description="Приём и буферизация данных из всех источников. At-least-once delivery" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="kafka">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="750" y="150" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Schema Analyzer -->
+        <object placeholders="1" c4Name="Schema Analyzer" c4Type="Service" c4Description="Определение структуры данных, обнаружение schema drift, data profiling" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="schema-analyzer">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1100" y="150" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Rule-based Classifier -->
+        <object placeholders="1" c4Name="Rule-based Classifier" c4Type="Service" c4Description="Regex-паттерны для ИНН, СНИЛС, телефон, email, ФИО, паспорт, МКБ-10" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="rule-classifier">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="750" y="340" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- ML Classifier -->
+        <object placeholders="1" c4Name="ML Classifier (NER)" c4Type="Service" c4Description="DeepPavlov RuBERT NER модель. Обнаружение PII в неструктурированных данных" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ml-classifier">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1100" y="340" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Tagging Service -->
+        <object placeholders="1" c4Name="Tagging Service" c4Type="Service" c4Description="Агрегация результатов классификаторов. Присвоение тегов: Критический, Конфиденциальный, Внутренний, Публичный" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="tagging-service">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="930" y="530" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Quality Gate -->
+        <object placeholders="1" c4Name="Quality Gate" c4Type="Service" c4Description="Валидация классификации: coverage, confidence, PII-leak scan, drift detection" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="quality-gate">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="750" y="720" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Audit Logger -->
+        <object placeholders="1" c4Name="Audit Logger" c4Type="Service" c4Description="Immutable лог решений классификации, доступов, изменений правил. Retention 5 лет" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="audit-logger">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1100" y="720" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Redis Cache -->
+        <object placeholders="1" c4Name="Redis Cache" c4Type="Cache" c4Description="Кэш результатов классификации по схемам и значениям. TTL 24ч" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="redis-cache">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;strokeColor=#0D5091;" parent="1" vertex="1">
+            <mxGeometry x="760" y="920" width="180" height="100" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Schema Registry -->
+        <object placeholders="1" c4Name="Schema Registry" c4Type="Database" c4Description="Avro Schema Registry. Версионирование схем данных" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="schema-registry">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;strokeColor=#0D5091;" parent="1" vertex="1">
+            <mxGeometry x="1150" y="920" width="180" height="100" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- ============================================ -->
+        <!-- DATA TRANSFORMATION PIPELINE (Green) -->
+        <!-- ============================================ -->
+        <object placeholders="1" c4Name="Data Transformation Pipeline" c4Type="Privacy Pipeline" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Data Transformation Pipeline&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Privacy Pipeline]&lt;/div&gt;" id="boundary-transform">
+          <mxCell style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=10;fillColor=none;strokeColor=#23A25D;fontColor=#23A25D;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;strokeWidth=2;" parent="1" vertex="1">
+            <mxGeometry x="60" y="750" width="560" height="540" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Anonymization Service -->
+        <object placeholders="1" c4Name="Anonymization Service" c4Type="Service" c4Description="k-anonymity, l-diversity, differential privacy. Для Gold Layer" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="anonymization">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="100" y="800" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Pseudonymization Service -->
+        <object placeholders="1" c4Name="Pseudonymization Service" c4Type="Service" c4Description="Токенизация, FPE, маскирование PII. Для Silver Layer" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="pseudonymization">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="370" y="800" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Encryption Service -->
+        <object placeholders="1" c4Name="Encryption Service" c4Type="Service" c4Description="AES-256-GCM, column-level encryption, envelope encryption. Для Vault" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="encryption">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="100" y="970" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Data Privacy Service -->
+        <object placeholders="1" c4Name="Data Privacy Service" c4Type="Service" c4Description="API для де-псевдонимизации, right to be forgotten, субъектные запросы по 152-ФЗ" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="privacy-service">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="370" y="970" width="220" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- ============================================ -->
+        <!-- DATA WAREHOUSE LAYERS -->
+        <!-- ============================================ -->
+        <object placeholders="1" c4Name="Data Warehouse" c4Type="Medallion Architecture" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Data Warehouse&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Medallion Architecture]&lt;/div&gt;" id="boundary-warehouse">
+          <mxCell style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=10;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;strokeWidth=2;" parent="1" vertex="1">
+            <mxGeometry x="60" y="1400" width="1420" height="540" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Raw Layer (Bronze) -->
+        <object placeholders="1" c4Name="Raw Layer (Bronze)" c4Type="MinIO / S3" c4Description="Сырые данные as-is с тегами классификации. AES-256 at rest. Доступ: только сервис-аккаунты" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="bronze-layer">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;fillColor=#CD7F32;fontColor=#ffffff;align=center;strokeColor=#A0622A;" parent="1" vertex="1">
+            <mxGeometry x="100" y="1470" width="280" height="140" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Cleansed Layer (Silver) -->
+        <object placeholders="1" c4Name="Cleansed Layer (Silver)" c4Type="MinIO / Parquet" c4Description="Дедуплицированные данные, PII псевдонимизированы. RBAC. Retention 2 года" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="silver-layer">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;fillColor=#C0C0C0;fontColor=#333333;align=center;strokeColor=#999999;" parent="1" vertex="1">
+            <mxGeometry x="440" y="1470" width="280" height="140" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Analytics Layer (Gold) -->
+        <object placeholders="1" c4Name="Analytics Layer (Gold)" c4Type="ClickHouse" c4Description="Агрегированные анонимные данные для BI/ML. Без PII. Differential privacy" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="gold-layer">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;fillColor=#FFD700;fontColor=#333333;align=center;strokeColor=#CCB100;" parent="1" vertex="1">
+            <mxGeometry x="780" y="1470" width="280" height="140" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Sensitive Data Vault -->
+        <object placeholders="1" c4Name="Sensitive Data Vault" c4Type="PostgreSQL + pgcrypto" c4Description="Изолированное хранилище оригинальных PII и маппингов токенов. Доступ только через Data Privacy Service" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="vault">
+          <mxCell style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;labelBackgroundColor=none;fillColor=#D32F2F;fontColor=#ffffff;align=center;strokeColor=#B71C1C;" parent="1" vertex="1">
+            <mxGeometry x="1120" y="1470" width="280" height="140" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Layer flow arrows within warehouse -->
+        <mxCell id="arrow-bronze-silver" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="bronze-layer" target="silver-layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label-bronze-silver" value="ETL + псевдонимизация" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;" vertex="1" connectable="0" parent="arrow-bronze-silver">
+          <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="arrow-silver-gold" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;fontColor=#333333;fontSize=11;" edge="1" parent="1" source="silver-layer" target="gold-layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label-silver-gold" value="Анонимизация + агрегация" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;" vertex="1" connectable="0" parent="arrow-silver-gold">
+          <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- Warehouse description labels -->
+        <mxCell id="label-bronze-desc" value="Retention: 90 дней&lt;br&gt;Шифрование: AES-256" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="150" y="1630" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="label-silver-desc" value="Retention: 2 года&lt;br&gt;RBAC + column encryption" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1630" width="160" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="label-gold-desc" value="Retention: 5 лет&lt;br&gt;Без PII, широкий доступ" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="830" y="1630" width="150" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="label-vault-desc" value="Изолированный контур&lt;br&gt;Envelope encryption" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="1630" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- BI/ML Users -->
+        <object placeholders="1" c4Name="BI / ML Аналитики" c4Type="Person" c4Description="Бизнес-аналитики, Data Scientists" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="bi-users">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="820" y="2040" width="200" height="180" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Data Privacy Officer -->
+        <object placeholders="1" c4Name="Data Privacy Officer" c4Type="Person" c4Description="Ответственный за защиту ПДн по 152-ФЗ" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="dpo">
+          <mxCell style="html=1;fontSize=11;dashed=0;whiteSpace=wrap;fillColor=#083F75;strokeColor=#06315C;fontColor=#ffffff;shape=mxgraph.c4.person2;align=center;metaEdit=1;points=[[0.5,0,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0]];resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1160" y="2040" width="200" height="180" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- ============================================ -->
+        <!-- SUPPORTING SERVICES -->
+        <!-- ============================================ -->
+        <object placeholders="1" c4Name="Инфраструктурные сервисы" c4Type="Supporting Services" label="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;Инфраструктурные сервисы&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[Supporting Services]&lt;/div&gt;" id="boundary-infra">
+          <mxCell style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=10;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;strokeWidth=2;" parent="1" vertex="1">
+            <mxGeometry x="1560" y="100" width="340" height="840" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- HashiCorp Vault -->
+        <object placeholders="1" c4Name="HashiCorp Vault" c4Type="Key Management" c4Description="Управление ключами шифрования, ротация, envelope encryption" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="vault-kms">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#23A25D;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B7A46;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1590" y="150" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- MLflow Model Registry -->
+        <object placeholders="1" c4Name="MLflow Model Registry" c4Type="ML Platform" c4Description="Версионирование NER моделей, blue/green deployment, A/B тестирование" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="mlflow">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1590" y="340" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- VictoriaMetrics + Grafana -->
+        <object placeholders="1" c4Name="VictoriaMetrics + Grafana" c4Type="Monitoring" c4Description="Метрики pipeline, quality дашборды, алерты, drift detection" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="monitoring">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1590" y="530" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- Alertmanager -->
+        <object placeholders="1" c4Name="Alertmanager" c4Type="Alerting" c4Description="Маршрутизация алертов: Telegram, Email. Эскалация инцидентов" label="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 11px; color: #cccccc;&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="alertmanager">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=none;fillColor=#1061B0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0D5091;metaEdit=1;resizable=0;" parent="1" vertex="1">
+            <mxGeometry x="1590" y="720" width="280" height="120" as="geometry" />
+          </mxCell>
+        </object>
+
+        <!-- ============================================ -->
+        <!-- DATA FLOW ARROWS -->
+        <!-- ============================================ -->
+
+        <!-- Sources to Kafka -->
+        <mxCell id="arrow-excel-kafka" value="Excel файлы" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;strokeColor=#333333;fontColor=#333333;fontSize=10;" edge="1" parent="1" source="src-excel" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow-1c-kafka" value="XML/CSV экспорт" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=#333333;fontColor=#333333;fontSize=10;" edge="1" parent="1" source="src-1c" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow-api-kafka" value="REST/JSON" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;fontColor=#333333;fontSize=10;" edge="1" parent="1" source="src-api" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arrow-files-kafka" value="S3 Events" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;strokeColor=#333333;fontColor=#333333;fontSize=10;" edge="1" parent="1" source="src-files" target="kafka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Kafka to Schema Analyzer -->
+        <mxCell id="arrow-kafka-schema" value="raw-ingested topic" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1061B0;fontColor=#1061B0;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="kafka" target="schema-analyzer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Kafka to Rule-based Classifier -->
+        <mxCell id="arrow-kafka-rule" value="classified topic" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#1061B0;fontColor=#1061B0;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="kafka" target="rule-classifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Schema Analyzer to ML Classifier -->
+        <mxCell id="arrow-schema-ml" value="профиль данных" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#1061B0;fontColor=#1061B0;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="schema-analyzer" target="ml-classifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Schema Analyzer to Schema Registry -->
+        <mxCell id="arrow-schema-registry" value="регистрация схем" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#666666;fontColor=#666666;fontSize=10;dashed=1;" edge="1" parent="1" source="schema-analyzer" target="schema-registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="300" />
+              <mxPoint x="1420" y="300" />
+              <mxPoint x="1420" y="900" />
+              <mxPoint x="1240" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Rule Classifier to Tagging -->
+        <mxCell id="arrow-rule-tagging" value="результаты правил" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1061B0;fontColor=#1061B0;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="rule-classifier" target="tagging-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ML Classifier to Tagging -->
+        <mxCell id="arrow-ml-tagging" value="NER результаты" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#1061B0;fontColor=#1061B0;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="ml-classifier" target="tagging-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tagging to Quality Gate -->
+        <mxCell id="arrow-tagging-qg" value="теги конфиденциальности" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#1061B0;fontColor=#1061B0;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="tagging-service" target="quality-gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Tagging to Audit Logger -->
+        <mxCell id="arrow-tagging-audit" value="решения классификации" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;dashed=1;" edge="1" parent="1" source="tagging-service" target="audit-logger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Quality Gate to Transformation Pipeline -->
+        <mxCell id="arrow-qg-transform" value="данные для трансформации" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="quality-gate" target="pseudonymization">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="780" />
+              <mxPoint x="680" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Quality Gate to Audit Logger -->
+        <mxCell id="arrow-qg-audit" value="pass/fail лог" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;dashed=1;" edge="1" parent="1" source="quality-gate" target="audit-logger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Anonymization to Gold Layer -->
+        <mxCell id="arrow-anon-gold" value="анонимизированные данные" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=15;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="anonymization" target="gold-layer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="1350" />
+              <mxPoint x="780" y="1350" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Pseudonymization to Silver Layer -->
+        <mxCell id="arrow-pseudo-silver" value="псевдонимизированные данные" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="pseudonymization" target="silver-layer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="1380" />
+              <mxPoint x="580" y="1380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Encryption to Vault -->
+        <mxCell id="arrow-enc-vault" value="зашифрованные PII" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=15;strokeColor=#D32F2F;fontColor=#D32F2F;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="encryption" target="vault">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="1300" />
+              <mxPoint x="1120" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Quality Gate to Bronze directly -->
+        <mxCell id="arrow-qg-bronze" value="сырые данные + теги" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#CD7F32;fontColor=#CD7F32;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="quality-gate" target="bronze-layer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="860" />
+              <mxPoint x="700" y="1420" />
+              <mxPoint x="240" y="1420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Privacy Service to Vault -->
+        <mxCell id="arrow-privacy-vault" value="де-псевдонимизация (аудит)" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#D32F2F;fontColor=#D32F2F;fontSize=10;strokeWidth=2;" edge="1" parent="1" source="privacy-service" target="vault">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="1200" />
+              <mxPoint x="650" y="1200" />
+              <mxPoint x="650" y="1700" />
+              <mxPoint x="1260" y="1700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Encryption to HashiCorp Vault (KMS) -->
+        <mxCell id="arrow-enc-kms" value="ключи шифрования" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;dashed=1;" edge="1" parent="1" source="vault-kms" target="encryption">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="210" />
+              <mxPoint x="1530" y="210" />
+              <mxPoint x="1530" y="1100" />
+              <mxPoint x="50" y="1100" />
+              <mxPoint x="50" y="1030" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ML Classifier to MLflow -->
+        <mxCell id="arrow-ml-mlflow" value="модели NER" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#666666;fontColor=#666666;fontSize=10;dashed=1;" edge="1" parent="1" source="ml-classifier" target="mlflow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Audit Logger to Monitoring -->
+        <mxCell id="arrow-audit-monitoring" value="метрики" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;strokeColor=#666666;fontColor=#666666;fontSize=10;dashed=1;" edge="1" parent="1" source="audit-logger" target="monitoring">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Monitoring to Alertmanager -->
+        <mxCell id="arrow-monitoring-alert" value="алерты" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#666666;fontColor=#666666;fontSize=10;dashed=1;" edge="1" parent="1" source="monitoring" target="alertmanager">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BI users to Gold Layer -->
+        <mxCell id="arrow-bi-gold" value="OLAP-запросы" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#333333;fontColor=#333333;fontSize=10;" edge="1" parent="1" source="bi-users" target="gold-layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DPO to Privacy Service -->
+        <mxCell id="arrow-dpo-privacy" value="запросы по 152-ФЗ" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=1;entryDx=0;entryDy=0;strokeColor=#D32F2F;fontColor=#D32F2F;fontSize=10;" edge="1" parent="1" source="dpo" target="privacy-service">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="2000" />
+              <mxPoint x="630" y="2000" />
+              <mxPoint x="630" y="1090" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Classifiers to Redis Cache -->
+        <mxCell id="arrow-rule-cache" value="кэш" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#666666;fontColor=#666666;fontSize=10;dashed=1;" edge="1" parent="1" source="rule-classifier" target="redis-cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="500" />
+              <mxPoint x="720" y="500" />
+              <mxPoint x="720" y="880" />
+              <mxPoint x="850" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Anonymization from Pseudonymization -->
+        <mxCell id="arrow-pseudo-anon" value="" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;strokeWidth=1;dashed=1;" edge="1" parent="1" source="pseudonymization" target="anonymization">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Pseudonymization to Encryption -->
+        <mxCell id="arrow-pseudo-enc" value="" style="rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;strokeColor=#23A25D;fontColor=#23A25D;fontSize=10;strokeWidth=1;dashed=1;" edge="1" parent="1" source="pseudonymization" target="encryption">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend-title" value="&lt;b&gt;Легенда&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1060" width="70" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-blue" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;strokeColor=#0D5091;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1100" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-blue-label" value="Сервисы Classification Engine" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1095" width="210" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-green" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#23A25D;strokeColor=#1B7A46;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1130" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-green-label" value="Privacy / Security компоненты" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1125" width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-gray" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;strokeColor=#6C6477;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1160" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-gray-label" value="Внешние системы" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1155" width="130" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-bronze" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CD7F32;strokeColor=#A0622A;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1190" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-bronze-label" value="Bronze Layer (сырые данные)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1185" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-silver-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C0C0C0;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1220" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-silver-label" value="Silver Layer (очищенные данные)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1215" width="230" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-gold-box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFD700;strokeColor=#CCB100;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1250" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-gold-label" value="Gold Layer (аналитика, без PII)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1245" width="220" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-red" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#B71C1C;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1280" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-red-label" value="Sensitive Data Vault (шифрование)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="1275" width="240" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
